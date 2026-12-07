@@ -10,7 +10,7 @@ it is), and prints the lines to load the scripts, in order. Running it twice cha
 Where the files go: the web starter serves static/ (so static/vendor/…), the no-server starter its own folder
 (vendor/…); kit/starters.json's "identify" file tells them apart. Basecoat's styles are already in every starter
 (vendor/basecoat/css); this adds Basecoat's script for interactive parts (vendor/basecoat/all.min.js), Chart.js
-(vendor/chart.js-4.5.1/) and Basecoat's chart wrapper (vendor/basecoat/chart.min.js) when a card needs them.
+(vendor/chart.js-4.6.3/) and Basecoat's chart wrapper (vendor/basecoat/chart.min.js) when a card needs them.
 """
 import json
 import shutil
@@ -19,15 +19,15 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 KIT = HERE.parent
-BASECOAT = KIT / 'vendor/basecoat-1.0.2'
-CHARTJS = KIT / 'vendor/chartjs-4.5.1'
+BASECOAT = KIT / 'vendor/basecoat-1.3.0'
+CHARTJS = KIT / 'vendor/chartjs-4.6.3'
 # library -> [(source, path inside the served folder)], in load order.
 FILES = {
     'basecoat-js': [(BASECOAT / 'js/all.min.js', 'vendor/basecoat/all.min.js'), (BASECOAT / 'LICENSE.md', 'vendor/basecoat/LICENSE.md')],
-    'chart.js': [(CHARTJS / 'chart.umd.min.js', 'vendor/chart.js-4.5.1/chart.umd.min.js'), (CHARTJS / 'LICENSE.md', 'vendor/chart.js-4.5.1/LICENSE.md')],
+    'chart.js': [(CHARTJS / 'chart.umd.min.js', 'vendor/chart.js-4.6.3/chart.umd.min.js'), (CHARTJS / 'LICENSE.md', 'vendor/chart.js-4.6.3/LICENSE.md')],
     'basecoat-chart': [(BASECOAT / 'js/chart.min.js', 'vendor/basecoat/chart.min.js'), (BASECOAT / 'LICENSE.md', 'vendor/basecoat/LICENSE.md')],
 }
-LOAD_ORDER = [('chart.js', 'vendor/chart.js-4.5.1/chart.umd.min.js'), ('basecoat-js', 'vendor/basecoat/all.min.js'), ('basecoat-chart', 'vendor/basecoat/chart.min.js')]
+LOAD_ORDER = [('chart.js', 'vendor/chart.js-4.6.3/chart.umd.min.js'), ('basecoat-js', 'vendor/basecoat/all.min.js'), ('basecoat-chart', 'vendor/basecoat/chart.min.js')]
 
 
 def index():

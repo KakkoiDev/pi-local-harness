@@ -47,4 +47,4 @@ The prompt comes from the CURRENT binding through gaming-core: GameKit's `prompt
 ## Pi Workbench
 - Assumes GameKit (its card comes with this one).
 - Set up: `python3 {harness}/kit/blocks/add.py <project> TutorialPrompt` copies the libraries it needs (with licences) and adds its texts to messages/en.json and messages/ja.json.
-- Check a page: `python3 {harness}/kit/blocks/check.py <file>` (classes Basecoat 1.0.2 does not have, missing labels, charts without a table, hard-coded colours, CDN links).
+- Check a page: `python3 {harness}/kit/blocks/check.py <file>` (classes Basecoat 1.3.0 does not have, missing labels, charts without a table, hard-coded colours, CDN links).

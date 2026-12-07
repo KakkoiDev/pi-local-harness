@@ -5,7 +5,7 @@ A top-down racing game: laps around a track against rivals or the clock, with a 
 | | |
 | --- | --- |
 | Group | Games |
-| Engine | gaming-core: LittleJS 1.27.0, plain JavaScript, classic script order; menus, HUD and words are the HTML game kit over the canvas (GameKit) |
+| Engine | gaming-core: LittleJS 1.31.4, plain JavaScript, classic script order; menus, HUD and words are the HTML game kit over the canvas (GameKit) |
 | Start from | `emptyGame` (`python3 -B tools/game.py init emptyGame --out <project>`), then the blocks below |
 | Palette | Arcade (ArtPalettes); sprites 16 × 16 cars (8 rotations), the track on the 16 px grid (ArtSprites) |
 | Game blocks | GameKit, TitleScreen, LevelSelect, HudPieces, PauseMenu, GameSettings, ControlsRemap, TutorialPrompt, ResultsScores, TouchControls |

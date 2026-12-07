@@ -4,7 +4,7 @@ App Block card (Content). A summary page: four stat tiles with their change sinc
 
 - Basecoat: `card`, `badge`, `chart`, `select` (native), `item`, `btn`, `skeleton`
 - Route: `/` or `/dashboard`
-- Needs: Web: `GET /dashboard?period=30d` (the page) and `GET /dashboard/data?period=30d` (JSON for the chart). No server: `store.summary(period)` over local data. Chart.js 4.5.1 + Basecoat chart wrapper.
+- Needs: Web: `GET /dashboard?period=30d` (the page) and `GET /dashboard/data?period=30d` (JSON for the chart). No server: `store.summary(period)` over local data. Chart.js 4.6.3 + Basecoat chart wrapper.
 - Links to: KpiTile, LineChart, AreaChart, BarChart, EmptyState, LoadingState, ErrorRetry, DataTable
 
 ## Markup
@@ -83,4 +83,4 @@ Texts with `{…}` are filled before they are shown (web: `t("dashboard.updated"
 ## Pi Workbench
 - Assumes AppFoundations (its card comes with this one).
 - Set up: `python3 {harness}/kit/blocks/add.py <project> Dashboard` copies the libraries it needs (with licences) and adds its texts to messages/en.json and messages/ja.json.
-- Check a page: `python3 {harness}/kit/blocks/check.py <file>` (classes Basecoat 1.0.2 does not have, missing labels, charts without a table, hard-coded colours, CDN links).
+- Check a page: `python3 {harness}/kit/blocks/check.py <file>` (classes Basecoat 1.3.0 does not have, missing labels, charts without a table, hard-coded colours, CDN links).

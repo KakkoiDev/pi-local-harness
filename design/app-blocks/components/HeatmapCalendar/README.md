@@ -45,7 +45,7 @@ A calendar grid of small squares, one per day, shaded by how much happened that 
 </script>
 ```
 
-Load once per page, in this order: `vendor/chart.js-4.5.1/chart.umd.min.js`, `vendor/basecoat/basecoat.min.js` (or `all.min.js`), `vendor/basecoat/chart.min.js`. Chart.js is vendored and pinned (MIT); no CDN.
+Load once per page, in this order: `vendor/chart.js-4.6.3/chart.umd.min.js`, `vendor/basecoat/basecoat.min.js` (or `all.min.js`), `vendor/basecoat/chart.min.js`. Chart.js is vendored and pinned (MIT); no CDN.
 
 ## States
 

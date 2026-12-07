@@ -16,7 +16,7 @@ test('A chart draws with the pinned chart library', { skip: started.skip ?? fals
     // Given the app open in the browser
     await open(page, app.base);
     // When the page draws a bar chart with the chart library the capability brought
-    await page.addScriptTag({ url: 'vendor/chart.js-4.5.1/chart.umd.min.js' });
+    await page.addScriptTag({ url: 'vendor/chart.js-4.6.3/chart.umd.min.js' });
     const drawn = await page.evaluate(() => {
       const canvas = Object.assign(document.createElement('canvas'), { id: 'e2e-chart' });
       document.body.append(canvas);

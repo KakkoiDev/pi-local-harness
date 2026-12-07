@@ -5,7 +5,7 @@ A line chart for a value over time, one to five series, with its legend, tooltip
 | | |
 | --- | --- |
 | Group | Charts |
-| Basecoat | `card`, `chart` (Chart.js 4.5.1 through `basecoat.chart`), `table`, `skeleton`, `empty`, `alert` |
+| Basecoat | `card`, `chart` (Chart.js 4.6.3 through `basecoat.chart`), `table`, `skeleton`, `empty`, `alert` |
 | Needs | Rows `[{month, <series>…}]` from the page (web: rendered into `data-chart-data` by Jinja with `| tojson`; no server: from the store) |
 | Used in | Dashboard, AppAdmin, KpiTile (as a sparkline) |
 
@@ -32,7 +32,7 @@ basecoat.chart(document.getElementById('visits-chart'), {
 </script>
 ```
 
-Load once per page, in this order: `vendor/chart.js-4.5.1/chart.umd.min.js`, `vendor/basecoat/basecoat.min.js` (or `all.min.js`), `vendor/basecoat/chart.min.js`. Chart.js is vendored and pinned (MIT); no CDN.
+Load once per page, in this order: `vendor/chart.js-4.6.3/chart.umd.min.js`, `vendor/basecoat/basecoat.min.js` (or `all.min.js`), `vendor/basecoat/chart.min.js`. Chart.js is vendored and pinned (MIT); no CDN.
 
 ## States
 

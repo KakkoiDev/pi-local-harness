@@ -1,4 +1,4 @@
-"""Task 312, the theme panel: the app's Basecoat theme tokens (kit/vendor/basecoat-1.0.2/css/base/base.css), read from
+"""Task 312, the theme panel: the app's Basecoat theme tokens (kit/vendor/basecoat-1.3.0/css/base/base.css), read from
 Basecoat's defaults plus one marked block in the project's styles/input.css, and written back as that block only. The
 block holds just the tokens the person changed; every other line of the file stays as it was, and a file this reader
 cannot follow is refused with a plain message (no guessing at arbitrary CSS)."""
@@ -13,14 +13,14 @@ FILE = 'styles/input.css'
 START = '/* theme: edited in the workbench */'
 END = '/* theme: end */'
 NO_FILE = 'This project has no theme file'
-KIT_BASE = Path(__file__).resolve().parent.parent / 'kit/vendor/basecoat-1.0.2/css/base/base.css'
+KIT_BASE = Path(__file__).resolve().parent.parent / 'kit/vendor/basecoat-1.3.0/css/base/base.css'
 HEADINGS = ':where(h1, h2, h3, h4, h5, h6)'
 HEADING_RULE = f'{HEADINGS} {{ font-family: var(--font-heading); }}'
 MARK = 'Workbench-Change: theme'  # the commit trailer that lets Undo take back the person's theme save (harness/undo.py)
 
 # The colour rows the designer drew (round 12, R12_ThemeColours, R12_ThemeParts): a plain name, where it shows, the
 # token, the tokens that take the same value (`also`), its text colour (edited from the picker), and the AA minimum of
-# the pair. Destructive has no text token in Basecoat 1.0.2: it is checked as text on the page (`against`).
+# the pair. Destructive has no text token in Basecoat 1.3.0: it is checked as text on the page (`against`).
 # (token, also, text token, text also, text label, plain name, where it shows, against, AA minimum)
 COLOURS = [
     ('primary', (), 'primary-foreground', (), 'Text on it', 'Primary', 'buttons and links', None, 4.5),

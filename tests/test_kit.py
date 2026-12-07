@@ -27,7 +27,7 @@ class KitTest(unittest.TestCase):
             self.assertTrue((KIT / lib['card']).is_file(), f"{lib['name']} has a card")
 
     def test_test_core_is_pinned_to_its_commit_with_every_file_checked(self):
-        """Task 332: test-core (PR #1, not merged yet) is pinned to one commit; every file projects get is checked."""
+        """Task 332: test-core is pinned to one commit (main, 57aada0 since 2026-12); every file projects get is checked."""
         library = next(lib for lib in self.libraries if lib['name'] == 'test-core')
         self.assertRegex(library['commit'], r'^[0-9a-f]{40}$'); self.assertTrue(library['commit'].startswith(library['version']))
         self.assertIn(library['commit'], library['source']); self.assertEqual(library['license'], 'MIT')
@@ -48,10 +48,29 @@ class KitTest(unittest.TestCase):
         for word in ('SCENARIOS.md', 'scenarios.py', 'e2e_coverage.py', 'flaky_lint.py', 'tests/e2e/conftest.py', 'tests/e2e/browser.mjs', 'data-ready', 'a11y'):
             self.assertIn(word, card)
 
+    def test_ui_sdk_is_pinned_with_its_import_map_and_guides(self):
+        """UI SDK (web components and the agent bridge, no React): every file the pin names is the pinned one, the import
+        map points at files that are there, and the guides the card sends Pi to are vendored."""
+        library = next(lib for lib in self.libraries if lib['name'] == 'ui-sdk')
+        folder = KIT / library['folder']
+        for name, digest in library['files_sha256'].items():
+            self.assertEqual(hashlib.sha256((folder / name).read_bytes()).hexdigest(), digest, name)
+        imports = json.loads((folder / 'importmap.json').read_text())['imports']
+        for specifier in ('@ui-sdk/core', '@ui-sdk/core/agent', '@ui-sdk/core/renderer', '@ui-sdk/web', '@ui-sdk/web/agent', '@ui-sdk/web/input', '@ui-sdk/web/button', '#dev', '#name-check'):
+            self.assertIn(specifier, imports)
+        self.assertEqual(sorted(s for s, path in imports.items() if not (folder / path).is_file()), [], 'import map entries with no file')
+        self.assertTrue(all('stub' in imports[s] for s in ('#dev', '#name-check')), 'the production stubs, as a bundler picks them')
+        for guide in library['upstream_guides']:
+            self.assertTrue((folder / guide).is_file(), guide)
+        self.assertEqual(list(folder.rglob('*.map')) + list(folder.rglob('*.d.ts')), [], 'no source maps or type files vendored')
+        card = (KIT / 'cards/ui-sdk.md').read_text()
+        for word in ('importmap.json', 'layer.css', 'createAgent', 'snapshot()', 'act(', 'data-agent-confirm', 'definePrimitive', 'agent-ready.md'):
+            self.assertIn(word, card)
+
     def test_the_basecoat_card_names_only_basecoat_classes(self):
         # What a project loads: basecoat.css and what it imports, not the legacy layer (pre-1.0 classes such as
         # btn-outline live only there and render as plain text; the first card taught them).
-        folder = KIT / 'vendor/basecoat-1.0.2/css'
+        folder = KIT / 'vendor/basecoat-1.3.0/css'
         def loaded(path):
             text = path.read_text()
             return text + ''.join(loaded((path.parent / name).resolve()) for name in re.findall(r'@import "([^"]+)"', text))
@@ -66,7 +85,7 @@ class KitTest(unittest.TestCase):
             self.assertIn(f".{element}[data-variant='{variant}']", css, f'{element} has no {variant} variant')
 
     def test_the_htmx_card_names_only_htmx_4_attributes(self):
-        source = (KIT / 'vendor/htmx-4.0.0/htmx.js').read_text()
+        source = (KIT / 'vendor/htmx-4.0.2/htmx.js').read_text()
         card = (KIT / 'cards/htmx.md').read_text().split('## Rules')[0]  # the rules name removed attributes on purpose
         used = set(re.findall(r'\b(hx-[a-z-]+)', card))
         self.assertTrue(used)

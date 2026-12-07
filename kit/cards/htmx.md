@@ -1,6 +1,6 @@
 # htmx 4 for Pi (the card)
 
-The kit's htmx is **4.0.0** (`kit/vendor/htmx-4.0.0/htmx.min.js`). You may remember htmx 2: it changed. The full
+The kit's htmx is **4.0.2** (`kit/vendor/htmx-4.0.2/htmx.min.js`). You may remember htmx 2: it changed. The full
 guides are htmx's own, pinned beside it: `skills/htmx-guidance.md` (how to write it), `skills/htmx-upgrade-from-htmx2.md`
 (what changed), `skills/htmx-debugging.md`.
 

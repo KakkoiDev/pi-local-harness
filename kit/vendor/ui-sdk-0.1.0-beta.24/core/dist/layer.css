@@ -1,0 +1,22 @@
+/* Import first in the app's global stylesheet. It declares the ui-sdk layer
+   before every other layer, so any style wins over it, and adds the rules
+   server-rendered markup needs before the page hydrates. */
+@layer ui-sdk;
+
+@layer ui-sdk {
+  :where([data-slot][hidden]:not([hidden="until-found"])) {
+    display: none !important;
+  }
+
+  :where([data-mirror][aria-hidden]) {
+    display: inline-block;
+  }
+
+  :where([data-mirror][aria-hidden]:dir(rtl)) {
+    scale: -1 1;
+  }
+
+  :where([data-slot="slider-thumb"]:dir(rtl)) {
+    --slider-thumb-sign: 1;
+  }
+}

@@ -7,7 +7,7 @@ A summary page: four stat tiles with their change since the last period, one cha
 | Group | Content |
 | Basecoat | `card`, `badge`, `chart`, `select` (native), `item`, `btn`, `skeleton` |
 | Route | `/` or `/dashboard` |
-| Needs | Web: `GET /dashboard?period=30d` (the page) and `GET /dashboard/data?period=30d` (JSON for the chart). No server: `store.summary(period)` over local data. Chart.js 4.5.1 + Basecoat chart wrapper. |
+| Needs | Web: `GET /dashboard?period=30d` (the page) and `GET /dashboard/data?period=30d` (JSON for the chart). No server: `store.summary(period)` over local data. Chart.js 4.6.3 + Basecoat chart wrapper. |
 | Links to | KpiTile, LineChart, AreaChart, BarChart, EmptyState, LoadingState, ErrorRetry, DataTable |
 
 ## Markup

@@ -5,7 +5,7 @@ A cozy farming and life game: plant, water and harvest through a day cycle, craf
 | | |
 | --- | --- |
 | Group | Games |
-| Engine | gaming-core: LittleJS 1.27.0, plain JavaScript, classic script order; menus, HUD and words are the HTML game kit over the canvas (GameKit) |
+| Engine | gaming-core: LittleJS 1.31.4, plain JavaScript, classic script order; menus, HUD and words are the HTML game kit over the canvas (GameKit) |
 | Start from | `emptyGame` (`python3 -B tools/game.py init emptyGame --out <project>`), then the blocks below |
 | Palette | Meadow (ArtPalettes); sprites 16 × 16, portraits 32 × 32 (ArtSprites) |
 | Game blocks | GameKit, TitleScreen, SaveSlots, HudPieces, InventoryGrid, ShopScreen, DialogueBox, QuestLog, MapScreen, PauseMenu, GameSettings, TutorialPrompt, ResultsScores, TouchControls |

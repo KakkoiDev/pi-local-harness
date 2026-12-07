@@ -1,6 +1,6 @@
 # Basecoat for Pi (the card)
 
-The kit's Basecoat is **1.0.2** (`kit/vendor/basecoat-1.0.2/`): shadcn-style components as CSS classes, on Tailwind,
+The kit's Basecoat is **1.3.0** (`kit/vendor/basecoat-1.3.0/`): shadcn-style components as CSS classes, on Tailwind,
 with a small script for the interactive ones and Jinja macros for the complex ones (`jinja/`).
 
 ## The lines that are almost always right

@@ -3,7 +3,7 @@
 App Block card (Foundations). The rules every block assumes: the app root, one breakpoint, phone targets, dark mode, the two languages, chart colours and the Basecoat details that trip a small model.
 
 - Basecoat: 1.0.2, vega style (`basecoat.css` imports `basecoat-vega.css`), the kit's vendored copy
-- Needs: `styles/input.css` with the App foundations rules at the end; `js/basecoat.min.js` (interactive parts); Chart.js 4.5.1 only in apps with charts
+- Needs: `styles/input.css` with the App foundations rules at the end; `js/basecoat.min.js` (interactive parts); Chart.js 4.6.3 only in apps with charts
 - Used in: Every card
 
 ## The page
@@ -61,4 +61,4 @@ Copy, never retype: `{harness}/kit/blocks/foundations/AppFoundations.css` (16 li
 
 ## Pi Workbench
 - Set up: `python3 {harness}/kit/blocks/add.py <project> AppFoundations` copies the libraries it needs (with licences) and adds its texts to messages/en.json and messages/ja.json.
-- Check a page: `python3 {harness}/kit/blocks/check.py <file>` (classes Basecoat 1.0.2 does not have, missing labels, charts without a table, hard-coded colours, CDN links).
+- Check a page: `python3 {harness}/kit/blocks/check.py <file>` (classes Basecoat 1.3.0 does not have, missing labels, charts without a table, hard-coded colours, CDN links).
