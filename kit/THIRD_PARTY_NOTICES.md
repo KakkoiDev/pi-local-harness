@@ -10,3 +10,4 @@
 | p2p-core | 0.1.0 | MIT | https://github.com/KakkoiDev/p2p-core/tree/v0.1.0 | vendor/p2p-core-0.1.0/LICENSE (its own notices: vendor/p2p-core-0.1.0/THIRD_PARTY_NOTICES.md) |
 | LittleJS | 1.31.4 | MIT | https://www.npmjs.com/package/littlejsengine/v/1.31.4 | vendor/littlejs-1.31.4/LICENSE |
 | test-core | 57aada0 | MIT | https://github.com/KakkoiDev/test-core/tree/57aada06a4054ac725340d575e174d54ff2b405e (main, pinned commit) | vendor/test-core-57aada0/LICENSE (copied into every project as test-core/LICENSE) |
+| OpenUI Lang (ideas and adapted test cases only; no OpenUI code or package) | spec 1.0 / language 1.1, commit 92307648 | MIT | https://github.com/thesysdev/openui (spec/, spec/fixtures/1.0, packages/lang-core parser tests) | block-lang/LICENSE-OpenUI (and the header of block-lang/tests/openui-cases.test.mjs) |

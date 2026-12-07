@@ -1,0 +1,828 @@
+{
+ "Habit tracker": {
+  "text": "Here is a habit tracker for this week.\n\n```ui\nroot = Page(\"Habits\", [summary, today, chart, actions])\nsummary = Row([Metric(\"Streak\", \"12 days\", \"+2\"), Metric(\"Done today\", \"2 of 4\"), Metric(\"This week\", \"81%\")])\ntoday = Card(\"Today\", [habits])\nhabits = List([water, walk, read, sleep])\nwater = Checkbox(\"Drink 2 liters of water\", true)\nwalk = Checkbox(\"Walk 30 minutes\", true)\nread = Checkbox(\"Read 20 pages\")\nsleep = Checkbox(\"In bed by 23:00\")\nchart = Chart(\"Habits done per day\", \"bar\", [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"], [4, 3, 4, 2, 4, 3, 2])\nactions = Row([add, Button(\"Weekly Review\", @ToAssistant(\"Show my weekly review\"), \"outline\")])\nadd = Button(\"Add a Habit\", @ToAssistant(\"Add a habit\"))\n```\n\nTick a habit and press a button: I will see it.",
+  "chunks": [
+   [
+    "Here is ",
+    26
+   ],
+   [
+    "a habit ",
+    54
+   ],
+   [
+    "tracker f",
+    36
+   ],
+   [
+    "or this wee",
+    51
+   ],
+   [
+    "k.\n",
+    54
+   ],
+   [
+    "\n```u",
+    22
+   ],
+   [
+    "i\nroot = Pag",
+    17
+   ],
+   [
+    "e(\"Hab",
+    16
+   ],
+   [
+    "its",
+    41
+   ],
+   [
+    "\", [summary,",
+    47
+   ],
+   [
+    " today, ch",
+    17
+   ],
+   [
+    "art, acti",
+    34
+   ],
+   [
+    "ons])",
+    50
+   ],
+   [
+    "\nsu",
+    47
+   ],
+   [
+    "mmar",
+    16
+   ],
+   [
+    "y = Row([M",
+    44
+   ],
+   [
+    "etric(\"Stre",
+    47
+   ],
+   [
+    "ak\", \"12 da",
+    44
+   ],
+   [
+    "ys\"",
+    28
+   ],
+   [
+    ", \"+",
+    41
+   ],
+   [
+    "2\"), M",
+    26
+   ],
+   [
+    "etric(\"Don",
+    27
+   ],
+   [
+    "e today\", \"",
+    37
+   ],
+   [
+    "2 of ",
+    33
+   ],
+   [
+    "4\"), Met",
+    31
+   ],
+   [
+    "ric(\"",
+    48
+   ],
+   [
+    "This week",
+    29
+   ],
+   [
+    "\", \"81%\")]",
+    38
+   ],
+   [
+    ")\ntoda",
+    37
+   ],
+   [
+    "y = C",
+    18
+   ],
+   [
+    "ard(\"Tod",
+    36
+   ],
+   [
+    "ay\", [h",
+    26
+   ],
+   [
+    "abits])",
+    18
+   ],
+   [
+    "\nhabits = ",
+    23
+   ],
+   [
+    "List",
+    49
+   ],
+   [
+    "([water, ",
+    39
+   ],
+   [
+    "walk, read, ",
+    24
+   ],
+   [
+    "sleep])",
+    30
+   ],
+   [
+    "\nwater = ",
+    42
+   ],
+   [
+    "Check",
+    22
+   ],
+   [
+    "box(\"Drin",
+    15
+   ],
+   [
+    "k 2 l",
+    46
+   ],
+   [
+    "iters of w",
+    32
+   ],
+   [
+    "ater\",",
+    35
+   ],
+   [
+    " true",
+    26
+   ],
+   [
+    ")\nwalk = Ch",
+    26
+   ],
+   [
+    "eckbox(\"",
+    17
+   ],
+   [
+    "Walk 30 min",
+    42
+   ],
+   [
+    "utes\", ",
+    21
+   ],
+   [
+    "true)\nread ",
+    26
+   ],
+   [
+    "= Che",
+    33
+   ],
+   [
+    "ckbox(\"Rea",
+    29
+   ],
+   [
+    "d 2",
+    31
+   ],
+   [
+    "0 pa",
+    54
+   ],
+   [
+    "ges\")",
+    38
+   ],
+   [
+    "\nsleep =",
+    50
+   ],
+   [
+    " Checkbox(",
+    53
+   ],
+   [
+    "\"In b",
+    24
+   ],
+   [
+    "ed by 2",
+    30
+   ],
+   [
+    "3:00\")\ncha",
+    35
+   ],
+   [
+    "rt = Chart(\"",
+    46
+   ],
+   [
+    "Habits d",
+    51
+   ],
+   [
+    "one pe",
+    38
+   ],
+   [
+    "r day\", \"ba",
+    33
+   ],
+   [
+    "r\", [\"",
+    44
+   ],
+   [
+    "Mon\", \"Tue\"",
+    49
+   ],
+   [
+    ", \"W",
+    24
+   ],
+   [
+    "ed\", \"",
+    16
+   ],
+   [
+    "Thu\"",
+    41
+   ],
+   [
+    ", \"Fri\", \"S",
+    24
+   ],
+   [
+    "at\", \"Su",
+    26
+   ],
+   [
+    "n\"],",
+    39
+   ],
+   [
+    " [4, 3, 4",
+    51
+   ],
+   [
+    ", 2, 4, 3, 2",
+    24
+   ],
+   [
+    "])\naction",
+    19
+   ],
+   [
+    "s = Row([ad",
+    28
+   ],
+   [
+    "d, But",
+    42
+   ],
+   [
+    "ton(",
+    48
+   ],
+   [
+    "\"Weekl",
+    26
+   ],
+   [
+    "y Review\"",
+    33
+   ],
+   [
+    ", @ToAss",
+    52
+   ],
+   [
+    "istant(",
+    54
+   ],
+   [
+    "\"Sh",
+    38
+   ],
+   [
+    "ow my wee",
+    21
+   ],
+   [
+    "kly revie",
+    45
+   ],
+   [
+    "w\"), \"ou",
+    17
+   ],
+   [
+    "tline\")])\na",
+    34
+   ],
+   [
+    "dd = Bu",
+    48
+   ],
+   [
+    "tton(\"Add ",
+    21
+   ],
+   [
+    "a Habit\", @",
+    27
+   ],
+   [
+    "ToA",
+    23
+   ],
+   [
+    "ssi",
+    45
+   ],
+   [
+    "stant(\"Add",
+    38
+   ],
+   [
+    " a ",
+    31
+   ],
+   [
+    "habit\"))\n``",
+    32
+   ],
+   [
+    "`\n\nT",
+    23
+   ],
+   [
+    "ick ",
+    38
+   ],
+   [
+    "a habit ",
+    27
+   ],
+   [
+    "and press",
+    19
+   ],
+   [
+    " a button: ",
+    19
+   ],
+   [
+    "I will see i",
+    20
+   ],
+   [
+    "t.",
+    18
+   ]
+  ]
+ },
+ "Settings, with mistakes": {
+  "text": "```ui\nroot = Page(\"Settings\", [profile, notifications, danger])\nprofile = Card(\"Profile\", [Form([name, email, lang, save])])\nname = Input(\"Name\", \"text\", \"Ada Lovelace\")\nemail = Input(\"Email\", \"email\")\nlang = Select(\"Language\", [\"English\", \"日本語\", \"Français\"], \"English\")\nsave = Button(\"Save Changes\", @ToAssistant(\"Save my profile\"))\nnotifications = Card(\"Notifications\", [mail, push, digest])\nmail = Switch(\"Email me about replies\", true)\npush = Toggle(\"Push notifications\")\ndigest = Select(\"Weekly digest\", \"Monday\")\ndanger = Card(\"Danger zone\", [Alert(\"Deleting is forever\", \"Your notes go too.\", \"error\"), delete])\ndelete = Button(\"Delete Account\", @OpenUrl(\"javascript:alert(1)\"), \"destructive\")\ndocs = Button(\"Read the Docs\", @OpenUrl(\"https://example.com/docs\"), \"ghost\")\n```",
+  "chunks": [
+   [
+    "```u",
+    47
+   ],
+   [
+    "i\nroo",
+    16
+   ],
+   [
+    "t = ",
+    32
+   ],
+   [
+    "Page(\"Set",
+    31
+   ],
+   [
+    "tings\", [pr",
+    53
+   ],
+   [
+    "ofile, ",
+    54
+   ],
+   [
+    "not",
+    23
+   ],
+   [
+    "ific",
+    50
+   ],
+   [
+    "ations",
+    37
+   ],
+   [
+    ", d",
+    15
+   ],
+   [
+    "anger])\n",
+    24
+   ],
+   [
+    "profile = Ca",
+    29
+   ],
+   [
+    "rd(",
+    33
+   ],
+   [
+    "\"Profi",
+    25
+   ],
+   [
+    "le\", ",
+    43
+   ],
+   [
+    "[Form([n",
+    34
+   ],
+   [
+    "ame, email, ",
+    29
+   ],
+   [
+    "lang, save",
+    48
+   ],
+   [
+    "])]",
+    22
+   ],
+   [
+    ")\nname = ",
+    35
+   ],
+   [
+    "Input(\"",
+    28
+   ],
+   [
+    "Name\", \"t",
+    37
+   ],
+   [
+    "ext\", \"A",
+    30
+   ],
+   [
+    "da Lo",
+    50
+   ],
+   [
+    "velace\"",
+    31
+   ],
+   [
+    ")\nemail =",
+    47
+   ],
+   [
+    " Input(\"Emai",
+    46
+   ],
+   [
+    "l\", \"em",
+    32
+   ],
+   [
+    "ail\")",
+    28
+   ],
+   [
+    "\nlang = Sele",
+    25
+   ],
+   [
+    "ct(\"Language",
+    26
+   ],
+   [
+    "\", [\"En",
+    33
+   ],
+   [
+    "glish\", \"日",
+    54
+   ],
+   [
+    "本語\", \"",
+    50
+   ],
+   [
+    "Fra",
+    51
+   ],
+   [
+    "nçais",
+    16
+   ],
+   [
+    "\"], \"Englis",
+    36
+   ],
+   [
+    "h\")\ns",
+    46
+   ],
+   [
+    "ave",
+    50
+   ],
+   [
+    " = ",
+    43
+   ],
+   [
+    "But",
+    44
+   ],
+   [
+    "ton(\"Save ",
+    27
+   ],
+   [
+    "Changes\",",
+    40
+   ],
+   [
+    " @ToAssista",
+    41
+   ],
+   [
+    "nt(\"Sa",
+    25
+   ],
+   [
+    "ve my profil",
+    49
+   ],
+   [
+    "e\"))\n",
+    23
+   ],
+   [
+    "noti",
+    34
+   ],
+   [
+    "fications =",
+    22
+   ],
+   [
+    " Ca",
+    18
+   ],
+   [
+    "rd(\"Notific",
+    18
+   ],
+   [
+    "ations\", [m",
+    40
+   ],
+   [
+    "ail, push, d",
+    42
+   ],
+   [
+    "igest])\nm",
+    51
+   ],
+   [
+    "ail = Switch",
+    35
+   ],
+   [
+    "(\"Email me",
+    38
+   ],
+   [
+    " about re",
+    30
+   ],
+   [
+    "plies\"",
+    37
+   ],
+   [
+    ", true)\npu",
+    32
+   ],
+   [
+    "sh = T",
+    24
+   ],
+   [
+    "oggle(\"P",
+    29
+   ],
+   [
+    "ush not",
+    37
+   ],
+   [
+    "ifications\"",
+    26
+   ],
+   [
+    ")\ndigest ",
+    50
+   ],
+   [
+    "= Select(\"W",
+    50
+   ],
+   [
+    "eekly d",
+    21
+   ],
+   [
+    "igest\",",
+    22
+   ],
+   [
+    " \"Mon",
+    37
+   ],
+   [
+    "day\")\ndange",
+    46
+   ],
+   [
+    "r =",
+    39
+   ],
+   [
+    " Card(\"Dang",
+    19
+   ],
+   [
+    "er zo",
+    28
+   ],
+   [
+    "ne\", ",
+    47
+   ],
+   [
+    "[Alert(\"",
+    43
+   ],
+   [
+    "Deleting is",
+    18
+   ],
+   [
+    " forever\", ",
+    41
+   ],
+   [
+    "\"Your not",
+    37
+   ],
+   [
+    "es go ",
+    44
+   ],
+   [
+    "too.\", ",
+    24
+   ],
+   [
+    "\"error\"), d",
+    54
+   ],
+   [
+    "elete])\nde",
+    29
+   ],
+   [
+    "lete = But",
+    21
+   ],
+   [
+    "ton(\"Delet",
+    19
+   ],
+   [
+    "e Account",
+    39
+   ],
+   [
+    "\", @OpenU",
+    17
+   ],
+   [
+    "rl(\"java",
+    49
+   ],
+   [
+    "scri",
+    54
+   ],
+   [
+    "pt:alert(1",
+    54
+   ],
+   [
+    ")\"), \"",
+    49
+   ],
+   [
+    "destructiv",
+    20
+   ],
+   [
+    "e\")\ndocs ",
+    15
+   ],
+   [
+    "= Bu",
+    24
+   ],
+   [
+    "tton(",
+    21
+   ],
+   [
+    "\"Read th",
+    16
+   ],
+   [
+    "e Docs\"",
+    37
+   ],
+   [
+    ", @OpenUrl",
+    29
+   ],
+   [
+    "(\"https",
+    51
+   ],
+   [
+    "://ex",
+    44
+   ],
+   [
+    "ampl",
+    47
+   ],
+   [
+    "e.com/docs\"",
+    42
+   ],
+   [
+    "), \"ghos",
+    34
+   ],
+   [
+    "t\")\n```",
+    38
+   ]
+  ]
+ }
+}

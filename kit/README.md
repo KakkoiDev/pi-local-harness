@@ -35,6 +35,13 @@ round-trips. The packages' own docs and agent skill (`core/skills/ui-sdk/`, `web
 listed in `libraries.json` (`upstream_guides`, `guide_folders`) so agentbox's kit_search finds them. agentbox's
 `agentbox new web|static` builds its starter page on it; the kit's own starters do not load it yet.
 
+Block Lang (2026-12, card `cards/block-lang.md`): `block-lang/` is a small line-based UI language a local model writes
+(`name = Component(args)`, one statement per line, a subset of OpenUI Lang) and a browser draws while it streams, with
+App Block markup (Basecoat) and UI SDK elements, so the agent bridge sees every control. Plain ES modules, no build
+step: `parser.mjs` (pure, incremental, errors with one-line hints for the model), `components.json` (21 components),
+`render.mjs` (keyed, escaped, https links only), `prompt.mjs` (the system-prompt section, ~1,200 tokens), a demo that
+replays a recorded stream, and `node --test kit/block-lang/tests/` (the browser tests use Playwright when found).
+
 ## App Blocks (`blocks/`, plan 266 item 7)
 
 The designer's ready-made app and game parts (`design/app-blocks`, 151 cards), as cards Pi gets one at a time:
