@@ -1,0 +1,156 @@
+{
+ "note": "Block Lang v1: the component vocabulary. One entry per component: its positional arguments (in order), what it renders (App Block card and UI SDK element), and a one-line use. parser.mjs validates against this file, prompt.mjs turns it into the model's prompt, render.mjs draws it. Edit here, then run the tests (cards/block-lang.md).",
+ "version": "1.0",
+ "root": "Page",
+ "types": {
+  "text": "a string; a number is turned into text",
+  "number": "a number",
+  "bool": "true or false",
+  "enum": "one of the listed strings",
+  "children": "a list [a, b] of components (names of statements or inline calls); a bare string becomes Text",
+  "items": "a list of strings or components",
+  "strings": "a list of strings",
+  "rows": "a list of rows, each a list of strings or numbers",
+  "values": "a list of numbers (one series), or an object {\"Series name\": [numbers], ...}",
+  "action": "@ToAssistant(\"message\") or @OpenUrl(\"https://...\")"
+ },
+ "actions": [
+  {"name": "ToAssistant", "args": [{"name": "message", "type": "text", "required": true}, {"name": "context", "type": "object"}],
+   "does": "sends the message (and the values of the form around the button) back to the chat as the person's next turn"},
+  {"name": "OpenUrl", "args": [{"name": "url", "type": "text", "required": true}],
+   "does": "opens an https link in a new tab (any other scheme is refused)"}
+ ],
+ "groups": [
+  {"name": "Layout", "components": ["Page", "Stack", "Row", "Grid", "Card", "Form"]},
+  {"name": "Content", "components": ["Heading", "Text", "Badge", "Metric", "Alert", "Image", "List", "Table", "Chart", "Progress"]},
+  {"name": "Controls", "components": ["Button", "Input", "Select", "Checkbox", "Switch"]}
+ ],
+ "components": {
+  "Page": {
+   "aliases": ["Screen", "App", "View", "Root", "Main"],
+   "use": "the whole screen; root = Page(...) comes first",
+   "args": [{"name": "title", "type": "text", "required": true}, {"name": "children", "type": "children", "required": true}],
+   "renders": "main with an h1 (AppFoundations page layout)", "block": "AppFoundations"
+  },
+  "Stack": {
+   "aliases": ["Column", "Col", "VStack", "Container", "Box", "Div", "Vertical"],
+   "use": "children one under the other",
+   "args": [{"name": "children", "type": "children", "required": true}],
+   "renders": "div.grid.gap-4", "block": "AppFoundations"
+  },
+  "Row": {
+   "aliases": ["HStack", "Flex", "Horizontal", "Inline", "ButtonGroup", "Toolbar"],
+   "use": "children side by side, wrapping on a phone",
+   "args": [{"name": "children", "type": "children", "required": true}],
+   "renders": "div.flex.flex-wrap.gap-3", "block": "AppFoundations"
+  },
+  "Grid": {
+   "aliases": ["CardGrid", "Gallery", "Tiles"],
+   "use": "a grid of cards (products, tiles)",
+   "args": [{"name": "children", "type": "children", "required": true}, {"name": "columns", "type": "number", "default": 3}],
+   "renders": "ul.grid (columns on wide screens, 1 on a phone)", "block": "ProductGrid"
+  },
+  "Card": {
+   "aliases": ["Section", "Panel", "Tile", "ProductCard"],
+   "use": "a titled box; title may be null",
+   "args": [{"name": "title", "type": "text", "required": true, "nullable": true}, {"name": "children", "type": "children", "required": true}, {"name": "footer", "type": "children"}],
+   "renders": "section.card with header, section, footer", "block": "KpiTile"
+  },
+  "Form": {
+   "aliases": ["Fieldset", "FormGroup"],
+   "use": "groups fields; a button inside sends their values",
+   "args": [{"name": "children", "type": "children", "required": true}],
+   "renders": "form.grid.gap-4 (never submits a page; buttons send @ToAssistant with the values)", "block": "EditForm"
+  },
+  "Heading": {
+   "aliases": ["Header", "Title", "Subtitle", "Subheading"],
+   "use": "a section title",
+   "args": [{"name": "text", "type": "text", "required": true}, {"name": "level", "type": "enum", "values": ["1", "2", "3"], "default": "2"}],
+   "renders": "h1 / h2 / h3", "block": "AppFoundations"
+  },
+  "Text": {
+   "aliases": ["Paragraph", "P", "Label", "Caption", "Markdown", "Span", "Description"],
+   "use": "a paragraph",
+   "args": [{"name": "text", "type": "text", "required": true}, {"name": "tone", "type": "enum", "values": ["default", "muted", "small"], "default": "default"}],
+   "renders": "p", "block": "AppFoundations"
+  },
+  "Badge": {
+   "aliases": ["Tag", "Chip", "Status", "Pill"],
+   "use": "a short state label",
+   "args": [{"name": "text", "type": "text", "required": true}, {"name": "variant", "type": "enum", "values": ["default", "secondary", "outline", "destructive"], "default": "secondary"}],
+   "renders": "span.badge", "block": "StatusBadges"
+  },
+  "Metric": {
+   "aliases": ["Stat", "Kpi", "KPI", "StatCard", "KpiTile", "Number", "Statistic"],
+   "use": "a number with its label (KPI)",
+   "args": [{"name": "label", "type": "text", "required": true}, {"name": "value", "type": "text", "required": true}, {"name": "change", "type": "text"}],
+   "renders": "section.card[data-size=sm] with a big number and a badge", "block": "KpiTile"
+  },
+  "Alert": {
+   "aliases": ["Callout", "Notice", "Banner", "Toast", "Message", "Error", "Warning"],
+   "use": "a notice or an error",
+   "args": [{"name": "title", "type": "text", "required": true}, {"name": "text", "type": "text"}, {"name": "variant", "type": "enum", "values": ["info", "error"], "default": "info"}],
+   "renders": "div.alert (role status, or alert for error)", "block": "InlineAlert"
+  },
+  "Image": {
+   "aliases": ["Img", "Picture", "Photo", "Avatar", "Thumbnail"],
+   "use": "a picture placeholder described by alt (no URLs)",
+   "args": [{"name": "alt", "type": "text", "required": true}, {"name": "ratio", "type": "enum", "values": ["16:9", "4:3", "1:1"], "default": "16:9"}],
+   "renders": "figure[role=img] placeholder with the alt text as caption; the host may swap in a real picture", "block": "ProductGrid"
+  },
+  "List": {
+   "aliases": ["Ul", "Ol", "Items", "ListView", "TodoList", "BulletList"],
+   "use": "a list of strings or components",
+   "args": [{"name": "items", "type": "items", "required": true}],
+   "renders": "ul.grid.gap-2 with li per item", "block": "IssueList"
+  },
+  "Table": {
+   "aliases": ["DataTable", "Spreadsheet"],
+   "use": "rows of data",
+   "args": [{"name": "columns", "type": "strings", "required": true}, {"name": "rows", "type": "rows", "required": true}],
+   "renders": "div.table-container > table.table", "block": "DataTable"
+  },
+  "Chart": {
+   "aliases": ["BarChart", "LineChart", "PieChart", "DonutChart", "AreaChart", "Graph", "Plot", "Sparkline"],
+   "use": "a chart with a table of the same numbers",
+   "args": [{"name": "title", "type": "text", "required": true}, {"name": "type", "type": "enum", "values": ["bar", "line", "area", "donut", "pie"], "required": true}, {"name": "labels", "type": "strings", "required": true}, {"name": "values", "type": "values", "required": true}],
+   "renders": "section.card > canvas.chart (Basecoat chart wrapper, Chart.js) + details table", "block": "BarChart", "stream": "complete"
+  },
+  "Progress": {
+   "aliases": ["ProgressBar", "Meter", "Gauge"],
+   "use": "progress toward a goal",
+   "args": [{"name": "label", "type": "text", "required": true}, {"name": "value", "type": "number", "required": true}, {"name": "max", "type": "number", "default": 100}],
+   "renders": "ui-progress with label, value, track", "block": "ProgressStatus", "sdk": "ui-progress"
+  },
+  "Button": {
+   "aliases": ["Btn", "Link", "Action", "Submit", "IconButton"],
+   "use": "an action; without one it sends its label",
+   "args": [{"name": "label", "type": "text", "required": true}, {"name": "action", "type": "action"}, {"name": "variant", "type": "enum", "values": ["primary", "secondary", "outline", "ghost", "destructive"], "default": "primary"}],
+   "renders": "ui-button > button.btn (or a.btn for @OpenUrl)", "block": "AppFoundations", "sdk": "ui-button"
+  },
+  "Input": {
+   "aliases": ["TextField", "TextInput", "Field", "Textarea", "TextArea", "PasswordInput", "EmailInput", "DateInput", "NumberInput", "SearchInput", "SearchBar", "Search"],
+   "use": "a labelled text field",
+   "args": [{"name": "label", "type": "text", "required": true}, {"name": "type", "type": "enum", "values": ["text", "email", "password", "number", "date", "search", "tel", "url", "multiline"], "default": "text"}, {"name": "placeholder", "type": "text"}],
+   "renders": "ui-field > ui-field-label + ui-input > input.input (ui-textarea for multiline)", "block": "EditForm", "sdk": "ui-input"
+  },
+  "Select": {
+   "aliases": ["Dropdown", "Picker", "Combobox", "RadioGroup", "Radio", "Choice"],
+   "use": "pick one option",
+   "args": [{"name": "label", "type": "text", "required": true}, {"name": "options", "type": "strings", "required": true}, {"name": "value", "type": "text"}],
+   "renders": "ui-field > ui-select with trigger and items", "block": "EditForm", "sdk": "ui-select"
+  },
+  "Checkbox": {
+   "aliases": ["Check", "CheckBox", "Todo", "TodoItem", "Task"],
+   "use": "a yes/no choice or a to-do item",
+   "args": [{"name": "label", "type": "text", "required": true}, {"name": "checked", "type": "bool", "default": false}],
+   "renders": "label > ui-checkbox + text", "block": "EditForm", "sdk": "ui-checkbox"
+  },
+  "Switch": {
+   "aliases": ["Toggle", "ToggleSwitch"],
+   "use": "an on/off setting",
+   "args": [{"name": "label", "type": "text", "required": true}, {"name": "on", "type": "bool", "default": false}],
+   "renders": "label > text + ui-switch", "block": "SettingsPage", "sdk": "ui-switch"
+  }
+ }
+}

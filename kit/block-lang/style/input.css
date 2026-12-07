@@ -1,0 +1,31 @@
+/* Block Lang's stylesheet: Basecoat 1.3.0 (vega) + UI SDK's default look, coloured by Basecoat's tokens.
+   Built once into ../block-lang.css with the kit's pinned Tailwind (toolchain.json), see cards/block-lang.md:
+     <data>/toolchain/tailwindcss/v4.3.3/tailwindcss -i style/input.css -o block-lang.css --minify
+   A host app that already builds Tailwind + Basecoat adds only the @source line and the :root tokens below. */
+@import "../../vendor/ui-sdk-0.1.0-beta.24/core/dist/layer.css";
+@import "tailwindcss";
+@import "../../vendor/basecoat-1.3.0/css/basecoat.css";
+@import "../../vendor/ui-sdk-0.1.0-beta.24/core/dist/web.css" layer(components);
+@source "../render.mjs";
+@source "../demo/index.html";
+
+:root {
+  --ui-background: var(--background);
+  --ui-foreground: var(--foreground);
+  --ui-muted: var(--muted);
+  --ui-muted-foreground: var(--muted-foreground);
+  --ui-border: var(--border);
+  --ui-input: var(--input);
+  --ui-primary: var(--primary);
+  --ui-primary-foreground: var(--primary-foreground);
+  --ui-destructive: var(--destructive);
+  --ui-ring: var(--ring);
+  --ui-radius: var(--radius);
+  --ui-font-size: 0.875rem;
+  --ui-font-sans: inherit;
+}
+
+/* a field is a column: its label above the control (Basecoat .field spacing) */
+ui-field { display: grid; gap: 0.5rem; }
+ui-field-label { font-size: 0.875rem; font-weight: 500; }
+ui-progress-track { display: block; }
