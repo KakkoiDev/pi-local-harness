@@ -5,7 +5,7 @@ Arcade classics on one shell — a paddle game, a brick breaker and a snake game
 | | |
 | --- | --- |
 | Group | Games |
-| Engine | gaming-core: LittleJS 1.27.0, plain JavaScript, classic script order; menus, HUD and words are the HTML game kit over the canvas (GameKit) |
+| Engine | gaming-core: LittleJS 1.31.4, plain JavaScript, classic script order; menus, HUD and words are the HTML game kit over the canvas (GameKit) |
 | Start from | `pong` (`python3 -B tools/game.py init pong --out <project>`), then the blocks below |
 | Palette | Arcade (Ink for a one-colour retro look) (ArtPalettes); sprites shapes on a 4 px grid; 16 px only for power-ups (ArtSprites) |
 | Game blocks | GameKit, TitleScreen, HudPieces, PauseMenu, GameSettings, ControlsRemap, TutorialPrompt, ResultsScores, GameOver, TouchControls |

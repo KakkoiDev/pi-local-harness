@@ -89,7 +89,7 @@ class MarkupTest(unittest.TestCase):
 
     def test_the_charts_card_teaches_the_designer_s_wrapper_and_its_example_passes_the_checker(self):
         card = (ROOT / 'kit/cards/charts.md').read_text(encoding='utf-8')
-        self.assertIn('basecoat.chart(', card); self.assertIn('kit/vendor/basecoat-1.0.2/js/chart.min.js', card); self.assertIn('var(--chart-1)', card)
+        self.assertIn('basecoat.chart(', card); self.assertIn('kit/vendor/basecoat-1.3.0/js/chart.min.js', card); self.assertIn('var(--chart-1)', card)
         example = re.search(r'```html\n(.*?)```', card, re.S).group(1).replace('…the same numbers…', '<tr><th>Jan</th><td>12</td></tr>')
         self.assertEqual([item for item in check.check_text(example) if item[0] == 'error'], [])
 
@@ -109,7 +109,7 @@ GOOD = '''<main class="app grid gap-4 p-4 @3xl:grid-cols-2">
     <details><summary>Show as a table</summary><table class="table"><tr><th>Mon</th><td>3</td></tr></table></details></section>
   <p class="text-muted-foreground bg-muted/40 hover:bg-accent">Fine</p>
 </main>
-<script src="vendor/chart.js-4.5.1/chart.umd.min.js"></script>'''
+<script src="vendor/chart.js-4.6.3/chart.umd.min.js"></script>'''
 
 
 class CheckerTest(unittest.TestCase):
@@ -166,11 +166,11 @@ class AddTest(unittest.TestCase):
             project = self.project(folder)
             result = blocks_add.add(project, ['BarChart'])
             self.assertEqual(result['cards'], ['AppFoundations', 'BarChart'])
-            for path, source in (('static/vendor/chart.js-4.5.1/chart.umd.min.js', 'kit/vendor/chartjs-4.5.1/chart.umd.min.js'), ('static/vendor/chart.js-4.5.1/LICENSE.md', 'kit/vendor/chartjs-4.5.1/LICENSE.md'),
-                                 ('static/vendor/basecoat/chart.min.js', 'kit/vendor/basecoat-1.0.2/js/chart.min.js'), ('static/vendor/basecoat/all.min.js', 'kit/vendor/basecoat-1.0.2/js/all.min.js'),
-                                 ('static/vendor/basecoat/LICENSE.md', 'kit/vendor/basecoat-1.0.2/LICENSE.md')):
+            for path, source in (('static/vendor/chart.js-4.6.3/chart.umd.min.js', 'kit/vendor/chartjs-4.6.3/chart.umd.min.js'), ('static/vendor/chart.js-4.6.3/LICENSE.md', 'kit/vendor/chartjs-4.6.3/LICENSE.md'),
+                                 ('static/vendor/basecoat/chart.min.js', 'kit/vendor/basecoat-1.3.0/js/chart.min.js'), ('static/vendor/basecoat/all.min.js', 'kit/vendor/basecoat-1.3.0/js/all.min.js'),
+                                 ('static/vendor/basecoat/LICENSE.md', 'kit/vendor/basecoat-1.3.0/LICENSE.md')):
                 self.assertEqual((project / path).read_bytes(), (ROOT / source).read_bytes(), path)
-            self.assertEqual(result['scripts'], ['<script src="/static/vendor/chart.js-4.5.1/chart.umd.min.js"></script>', '<script src="/static/vendor/basecoat/all.min.js"></script>', '<script src="/static/vendor/basecoat/chart.min.js"></script>'])
+            self.assertEqual(result['scripts'], ['<script src="/static/vendor/chart.js-4.6.3/chart.umd.min.js"></script>', '<script src="/static/vendor/basecoat/all.min.js"></script>', '<script src="/static/vendor/basecoat/chart.min.js"></script>'])
             english = json.loads((project / 'messages/en.json').read_text()); japanese = json.loads((project / 'messages/ja.json').read_text())
             self.assertEqual((english['chart.orders.title'], japanese['chart.orders.title']), ('Orders per day', '曜日別の注文数'))
             self.assertEqual(english['app.name'], 'Notes', 'existing keys are kept')
@@ -182,8 +182,8 @@ class AddTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             project = self.project(folder, static=True)
             result = blocks_add.add(project, ['LineChart'])
-            self.assertTrue((project / 'vendor/chart.js-4.5.1/chart.umd.min.js').is_file()); self.assertTrue((project / 'vendor/basecoat/chart.min.js').is_file())
-            self.assertEqual(result['scripts'][0], '<script src="vendor/chart.js-4.5.1/chart.umd.min.js"></script>')
+            self.assertTrue((project / 'vendor/chart.js-4.6.3/chart.umd.min.js').is_file()); self.assertTrue((project / 'vendor/basecoat/chart.min.js').is_file())
+            self.assertEqual(result['scripts'][0], '<script src="vendor/chart.js-4.6.3/chart.umd.min.js"></script>')
             plain = blocks_add.add(project, ['LogIn'])
             self.assertEqual(plain['scripts'], ['<script src="vendor/basecoat/all.min.js"></script>'], 'no chart: Basecoat\u2019s script only (AppFoundations has the toaster)')
             with self.assertRaisesRegex(ValueError, 'No App Block called Login2'): blocks_add.add(project, ['Login2'])

@@ -5,7 +5,7 @@
 Each finding is one line a small model can act on: the file and line, what is wrong, and the exact fix.
 
 Errors (the page renders wrong, or someone cannot use it):
-  class      a class Basecoat 1.0.2 does not have and Tailwind does not make (the pre-1.0 btn-outline, an invented .form)
+  class      a class Basecoat 1.3.0 does not have and Tailwind does not make (the pre-1.0 btn-outline, an invented .form)
   label      a field with no label, a button with no name
   chart      a chart with no table of the same numbers, or no words for a screen reader
   colour     a hard-coded colour (#0072b2, bg-blue-500, style="color: red") instead of a theme token
@@ -14,7 +14,7 @@ Warnings (AppFoundations rules worth a second look):
   breakpoint a viewport breakpoint (md:, lg:) where App Blocks use the container one (@3xl:)
   fixed      position fixed inside the app (only dialogs and the toaster float)
 
-The class list is what a project loads: kit/vendor/basecoat-1.0.2/css/basecoat.css with its imports (vega), the App
+The class list is what a project loads: kit/vendor/basecoat-1.3.0/css/basecoat.css with its imports (vega), the App
 foundations rules and the game kit's game-* classes (both from kit/blocks), and Tailwind v4 utilities (recognised by
 their families and values below). tests/test_app_blocks.py runs this on every block's markup.
 """
@@ -26,7 +26,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 KIT = HERE.parent
-BASECOAT = KIT / 'vendor/basecoat-1.0.2/css'
+BASECOAT = KIT / 'vendor/basecoat-1.3.0/css'
 
 # Tailwind v4 (the starters' build): utility families and the values each takes. Colours, sizes and keywords are
 # Tailwind's own names; the theme's colour names are Basecoat's tokens. `[...]` (an arbitrary value) fits any family.
@@ -101,12 +101,13 @@ VARIANT = re.compile(r'^(?:@(?:max-)?(?:\d?xs|sm|md|lg|\d?xl)|(?:max-)?(?:sm|md|
 
 @cache
 def basecoat_classes():
-    """Every class Basecoat 1.0.2 defines in what a project loads (basecoat.css and its imports, not the legacy layer)."""
+    """Every class Basecoat 1.3.0 defines in what a project loads (basecoat.css and its imports, not the legacy layer)."""
     def loaded(path):
         text = path.read_text(encoding='utf-8')
         return text + ''.join(loaded((path.parent / name).resolve()) for name in re.findall(r'@import "([^"]+)"', text))
     css = re.sub(r'/\*.*?\*/', '', loaded(BASECOAT / 'basecoat.css'), flags=re.S)
-    return frozenset(re.findall(r'\.(-?[A-Za-z_][\w-]*)', css))
+    # 1.3 writes some classes as Tailwind utilities (`@utility scrollbar`), which the project's Tailwind build turns into .scrollbar
+    return frozenset(re.findall(r'\.(-?[A-Za-z_][\w-]*)', css)) | frozenset(re.findall(r'@utility\s+(-?[A-Za-z_][\w-]*)', css))
 
 
 @cache
@@ -220,7 +221,7 @@ def check_text(text, name='page'):
                 attribute = 'data-size' if old.group(2) in ('xs', 'sm', 'lg', 'icon', 'icon-sm') else 'data-variant'
                 add('error', line, 'class', f'class "{item}" is pre-1.0 Basecoat and renders as nothing. Write class="{old.group(1)}" {attribute}="{old.group(2)}".')
             elif not known(item, game):
-                add('error', line, 'class', f'class "{item}" is not in Basecoat 1.0.2 and is not a Tailwind utility, so it does nothing. Use a class from the block’s card or a Tailwind utility (flex, grid, gap-4, p-4).')
+                add('error', line, 'class', f'class "{item}" is not in Basecoat 1.3.0 and is not a Tailwind utility, so it does nothing. Use a class from the block’s card or a Tailwind utility (flex, grid, gap-4, p-4).')
             else:
                 found = utility(item)
                 if found and found[0] in COLOUR_FAMILIES and (PALETTE_COLOUR.match(found[1]) or found[1] in ('white', 'black') or re.fullmatch(r'\[(?:#|rgb|hsl|oklch).*\]', found[1])):

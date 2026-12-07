@@ -4,7 +4,7 @@ App Block card (Game blocks). The game layer: HTML menus, HUD and prompts over a
 
 - Basecoat: none inside the game (the kit's own `game-*` classes); Basecoat only on pages around it (settings outside the game, About)
 - Route: `index.html` (the game is the page)
-- Needs: LittleJS 1.27.0 as gaming-core scaffolds it (classic scripts, `engineInit`); gaming-core's input layer `starters/input.js` (`gcInput`) with `padStyle: 'position'` and `fixed` (see "The input layer"); `styles/game.css` (below), `js/input.js` and `js/menu.js` (below); the two pixel fonts in `static/fonts/` and `static/fonts.css` (see "Fonts"); `messages/en.json`, `messages/ja.json`
+- Needs: LittleJS 1.31.4 as gaming-core scaffolds it (classic scripts, `engineInit`); gaming-core's input layer `starters/input.js` (`gcInput`) with `padStyle: 'position'` and `fixed` (see "The input layer"); `styles/game.css` (below), `js/input.js` and `js/menu.js` (below); the two pixel fonts in `static/fonts/` and `static/fonts.css` (see "Fonts"); `messages/en.json`, `messages/ja.json`
 - Used in: every Game block (TitleScreen … TouchControls) and every genre card (GameRpg … GameTactics)
 
 ## Markup
@@ -135,4 +135,4 @@ Copy, never retype: `{harness}/kit/blocks/game-blocks/GameKit.css` (193 lines of
 
 ## Pi Workbench
 - Set up: `python3 {harness}/kit/blocks/add.py <project> GameKit` copies the libraries it needs (with licences) and adds its texts to messages/en.json and messages/ja.json.
-- Check a page: `python3 {harness}/kit/blocks/check.py <file>` (classes Basecoat 1.0.2 does not have, missing labels, charts without a table, hard-coded colours, CDN links).
+- Check a page: `python3 {harness}/kit/blocks/check.py <file>` (classes Basecoat 1.3.0 does not have, missing labels, charts without a table, hard-coded colours, CDN links).

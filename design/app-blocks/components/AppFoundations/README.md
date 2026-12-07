@@ -6,7 +6,7 @@ The rules every block assumes: the app root, one breakpoint, phone targets, dark
 | --- | --- |
 | Group | Foundations |
 | Basecoat | 1.0.2, vega style (`basecoat.css` imports `basecoat-vega.css`), the kit's vendored copy |
-| Needs | `styles/input.css` with the App foundations rules at the end; `js/basecoat.min.js` (interactive parts); Chart.js 4.5.1 only in apps with charts |
+| Needs | `styles/input.css` with the App foundations rules at the end; `js/basecoat.min.js` (interactive parts); Chart.js 4.6.3 only in apps with charts |
 | Used in | Every card |
 
 ## The page

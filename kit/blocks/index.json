@@ -7,8 +7,8 @@
    "version": "1.0.2",
    "license": "MIT",
    "files": [
-    "kit/vendor/basecoat-1.0.2/css",
-    "kit/vendor/basecoat-1.0.2/LICENSE.md"
+    "kit/vendor/basecoat-1.3.0/css",
+    "kit/vendor/basecoat-1.3.0/LICENSE.md"
    ],
    "what": "the styles every app block uses (vega style)"
   },
@@ -16,8 +16,8 @@
    "version": "1.0.2",
    "license": "MIT",
    "files": [
-    "kit/vendor/basecoat-1.0.2/js/all.min.js",
-    "kit/vendor/basecoat-1.0.2/LICENSE.md"
+    "kit/vendor/basecoat-1.3.0/js/all.min.js",
+    "kit/vendor/basecoat-1.3.0/LICENSE.md"
    ],
    "what": "Basecoat’s script for its interactive parts (menus, popovers, tabs, selects, toasts, the sidebar)"
   },
@@ -25,8 +25,8 @@
    "version": "4.5.1",
    "license": "MIT",
    "files": [
-    "kit/vendor/chartjs-4.5.1/chart.umd.min.js",
-    "kit/vendor/chartjs-4.5.1/LICENSE.md"
+    "kit/vendor/chartjs-4.6.3/chart.umd.min.js",
+    "kit/vendor/chartjs-4.6.3/LICENSE.md"
    ],
    "what": "the chart library"
   },
@@ -34,8 +34,8 @@
    "version": "1.0.2",
    "license": "MIT",
    "files": [
-    "kit/vendor/basecoat-1.0.2/js/chart.min.js",
-    "kit/vendor/basecoat-1.0.2/LICENSE.md"
+    "kit/vendor/basecoat-1.3.0/js/chart.min.js",
+    "kit/vendor/basecoat-1.3.0/LICENSE.md"
    ],
    "what": "Basecoat’s chart wrapper, basecoat.chart(); load after Chart.js and Basecoat’s script"
   },
@@ -43,7 +43,7 @@
    "version": "1.27.0",
    "license": "MIT",
    "files": [
-    "kit/vendor/littlejs-1.27.0"
+    "kit/vendor/littlejs-1.31.4"
    ],
    "what": "the game engine, as gaming-core scaffolds it (tools/game.py init)"
   }

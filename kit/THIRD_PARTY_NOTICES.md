@@ -2,10 +2,11 @@
 
 | Library | Version | Licence | Source | Licence file |
 | --- | --- | --- | --- | --- |
-| htmx | 4.0.0 | 0BSD | https://www.npmjs.com/package/htmx.org/v/4.0.0 | vendor/htmx-4.0.0/LICENSE |
-| Basecoat | 1.0.2 | MIT | https://www.npmjs.com/package/basecoat-css/v/1.0.2 | vendor/basecoat-1.0.2/LICENSE.md |
+| htmx | 4.0.2 | 0BSD | https://www.npmjs.com/package/htmx.org/v/4.0.2 | vendor/htmx-4.0.2/LICENSE |
+| Basecoat | 1.3.0 | MIT | https://www.npmjs.com/package/basecoat-css/v/1.3.0 | vendor/basecoat-1.3.0/LICENSE.md |
+| UI SDK (@ui-sdk/core, @ui-sdk/web) | 0.1.0-beta.24 | Apache-2.0 | https://www.npmjs.com/package/@ui-sdk/web/v/0.1.0-beta.24 (github.com/vercel-labs/ui; no NOTICE file upstream) | vendor/ui-sdk-0.1.0-beta.24/LICENSE (also core/LICENSE, web/LICENSE) |
 | qrcode-generator | 2.0.4 | MIT | https://www.npmjs.com/package/qrcode-generator/v/2.0.4 | vendor/qrcode-generator-2.0.4/LICENSE |
-| chart.js | 4.5.1 | MIT | https://www.npmjs.com/package/chart.js/v/4.5.1 | vendor/chartjs-4.5.1/LICENSE.md |
+| chart.js | 4.6.3 | MIT | https://www.npmjs.com/package/chart.js/v/4.6.3 | vendor/chartjs-4.6.3/LICENSE.md |
 | p2p-core | 0.1.0 | MIT | https://github.com/KakkoiDev/p2p-core/tree/v0.1.0 | vendor/p2p-core-0.1.0/LICENSE (its own notices: vendor/p2p-core-0.1.0/THIRD_PARTY_NOTICES.md) |
-| LittleJS | 1.27.0 | MIT | https://www.npmjs.com/package/littlejsengine/v/1.27.0 | vendor/littlejs-1.27.0/LICENSE |
-| test-core | 2444016 | MIT | https://github.com/KakkoiDev/test-core/tree/24440169d2cdbf3f66415c51eaa9f55105c5df0e (PR #2, pinned commit) | vendor/test-core-2444016/LICENSE (copied into every project as test-core/LICENSE) |
+| LittleJS | 1.31.4 | MIT | https://www.npmjs.com/package/littlejsengine/v/1.31.4 | vendor/littlejs-1.31.4/LICENSE |
+| test-core | 57aada0 | MIT | https://github.com/KakkoiDev/test-core/tree/57aada06a4054ac725340d575e174d54ff2b405e (main, pinned commit) | vendor/test-core-57aada0/LICENSE (copied into every project as test-core/LICENSE) |

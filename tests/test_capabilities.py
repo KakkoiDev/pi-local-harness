@@ -68,7 +68,7 @@ class CatalogueTest(unittest.TestCase):
     def test_every_capability_brings_its_scenario_and_one_e2e_test_named_after_it(self):
         """Task 332: each available capability has a Given/When/Then scenario and, in every package it supports, one e2e
         test named after its title (Playwright for web and static, Textual's pilot for the terminal app)."""
-        sys.path.insert(0, str(kit.KIT / 'vendor/test-core-2444016/test-core/tools'))
+        sys.path.insert(0, str(kit.KIT / 'vendor/test-core-57aada0/test-core/tools'))
         import scenarios as test_core
         for item in self.data['capabilities']:
             if not item['available']: continue

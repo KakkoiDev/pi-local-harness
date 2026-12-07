@@ -301,7 +301,7 @@ story('US-133', 'create with capabilities: the sentence’s suggestions are mark
   await page.locator('#toast-text').filter({ hasText: `Created “Class Notes”: all ${tests} tests of the base pass.` }).waitFor();
   const root = join(t.directory, 'class-notes');
   assert.match(t.bench.read(root, 'ROADMAP.md'), /A notes app for my class that works offline on a phone/);
-  for (const name of ['vendor/chart.js-4.5.1/chart.umd.min.js', 'vendor/chart.js-4.5.1/LICENSE.md', 'vendor/basecoat/chart.min.js', 'tests/cap-charts.test.mjs', 'tests/cap-offline.test.mjs', 'tests/cap-install.test.mjs']) assert.ok(exists(root, name), name);
+  for (const name of ['vendor/chart.js-4.6.3/chart.umd.min.js', 'vendor/chart.js-4.6.3/LICENSE.md', 'vendor/basecoat/chart.min.js', 'tests/cap-charts.test.mjs', 'tests/cap-offline.test.mjs', 'tests/cap-install.test.mjs']) assert.ok(exists(root, name), name);
   assert.deepEqual(JSON.parse(t.bench.read(root, 'packaging.json')), { packages: ['static', 'phone'], capabilities: ['offline', 'charts', 'install'] });
   assert.match(t.bench.read(root, 'sw.js'), /'vendor\/chart\.js-4\.5\.1\/chart\.umd\.min\.js'/, 'the offline shell caches the library');
   assert.match(t.bench.read(root, 'README.md'), /## Capabilities[\s\S]*Chart\.js 4\.5\.1/);

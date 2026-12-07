@@ -5,7 +5,7 @@ A visual novel: a story told in scenes of backgrounds, characters and lines of d
 | | |
 | --- | --- |
 | Group | Games |
-| Engine | gaming-core: LittleJS 1.27.0, plain JavaScript, classic script order; menus, HUD and words are the HTML game kit over the canvas (GameKit) |
+| Engine | gaming-core: LittleJS 1.31.4, plain JavaScript, classic script order; menus, HUD and words are the HTML game kit over the canvas (GameKit) |
 | Start from | `emptyGame` (`python3 -B tools/game.py init emptyGame --out <project>`), then the blocks below |
 | Palette | Ink for the UI; the art in any palette (ArtPalettes); sprites characters as 64 px pixel art or vector illustration (ArtFrames vector style) (ArtSprites) |
 | Game blocks | GameKit, TitleScreen, DialogueBox, SaveSlots, PauseMenu, GameSettings, TutorialPrompt, MapScreen |

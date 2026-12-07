@@ -2,7 +2,7 @@
 
 App Block card (Games). A trading card game: build a deck from a collection, then play turns of draw, spend energy, play cards to the board and attack until a player’s health is gone.
 
-- Engine: gaming-core: LittleJS 1.27.0, plain JavaScript, classic script order; menus, HUD and words are the HTML game kit over the canvas (GameKit)
+- Engine: gaming-core: LittleJS 1.31.4, plain JavaScript, classic script order; menus, HUD and words are the HTML game kit over the canvas (GameKit)
 - Start from: `emptyGame` (`python3 -B tools/game.py init emptyGame --out <project>`), then the blocks below
 - Palette: Meadow for the board; Ink for a print-like look (ArtPalettes); sprites card art 32 × 32 or vector (ArtFrames vector style); icons 16 px (ArtSprites)
 - Game blocks: GameKit, TitleScreen, CardHand, HudPieces, InventoryGrid, ShopScreen, PauseMenu, GameSettings, TutorialPrompt, ResultsScores, GameOver

@@ -9,7 +9,7 @@ def test_a_chart_draws_with_the_pinned_chart_library(base: str, page: Any) -> No
     # Given the app open in the browser
     page.goto(base)
     # When the page draws a bar chart with the chart library the capability brought
-    page.add_script_tag(url="/static/vendor/chart.js-4.5.1/chart.umd.min.js")
+    page.add_script_tag(url="/static/vendor/chart.js-4.6.3/chart.umd.min.js")
     drawn = page.evaluate("""() => {
       const canvas = Object.assign(document.createElement('canvas'), { id: 'e2e-chart' });
       document.body.append(canvas);

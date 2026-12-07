@@ -5,7 +5,7 @@ A roguelike or roguelite: descend procedural floors, fight, find items, lose eve
 | | |
 | --- | --- |
 | Group | Games |
-| Engine | gaming-core: LittleJS 1.27.0, plain JavaScript, classic script order; menus, HUD and words are the HTML game kit over the canvas (GameKit) |
+| Engine | gaming-core: LittleJS 1.31.4, plain JavaScript, classic script order; menus, HUD and words are the HTML game kit over the canvas (GameKit) |
 | Start from | `emptyGame` (`python3 -B tools/game.py init emptyGame --out <project>`), then the blocks below |
 | Palette | Dusk (ArtPalettes); sprites 16 × 16 (ArtSprites) |
 | Game blocks | GameKit, TitleScreen, ShopScreen, HudPieces, InventoryGrid, Equipment, PauseMenu, MapScreen, TutorialPrompt, ResultsScores, GameOver, GameSettings, ControlsRemap, TouchControls |

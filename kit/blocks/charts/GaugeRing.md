@@ -11,7 +11,7 @@ Copy, never retype: `{harness}/kit/blocks/charts/GaugeRing.html` (19 lines of HT
 
 Copy, never retype: `{harness}/kit/blocks/charts/GaugeRing.2.html` (9 lines of HTML).
 
-Load once per page, in this order: `vendor/chart.js-4.5.1/chart.umd.min.js`, `vendor/basecoat/basecoat.min.js` (or `all.min.js`), `vendor/basecoat/chart.min.js`. Chart.js is vendored and pinned (MIT); no CDN.
+Load once per page, in this order: `vendor/chart.js-4.6.3/chart.umd.min.js`, `vendor/basecoat/basecoat.min.js` (or `all.min.js`), `vendor/basecoat/chart.min.js`. Chart.js is vendored and pinned (MIT); no CDN.
 
 ## States
 - Loaded (default): The arc, the value in the middle as HTML, the scale under it. No legend, no tooltip: the number is written.
@@ -64,4 +64,4 @@ Load once per page, in this order: `vendor/chart.js-4.5.1/chart.umd.min.js`, `ve
 ## Pi Workbench
 - Assumes AppFoundations (its card comes with this one).
 - Set up: `python3 {harness}/kit/blocks/add.py <project> GaugeRing` copies the libraries it needs (with licences) and adds its texts to messages/en.json and messages/ja.json.
-- Check a page: `python3 {harness}/kit/blocks/check.py <file>` (classes Basecoat 1.0.2 does not have, missing labels, charts without a table, hard-coded colours, CDN links).
+- Check a page: `python3 {harness}/kit/blocks/check.py <file>` (classes Basecoat 1.3.0 does not have, missing labels, charts without a table, hard-coded colours, CDN links).

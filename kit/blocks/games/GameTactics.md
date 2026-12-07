@@ -2,7 +2,7 @@
 
 App Block card (Games). A grid tactics game: turn-based battles on a square grid where each unit moves, attacks or uses a skill, with the outcome forecast before acting.
 
-- Engine: gaming-core: LittleJS 1.27.0, plain JavaScript, classic script order; menus, HUD and words are the HTML game kit over the canvas (GameKit)
+- Engine: gaming-core: LittleJS 1.31.4, plain JavaScript, classic script order; menus, HUD and words are the HTML game kit over the canvas (GameKit)
 - Start from: `emptyGame` (`python3 -B tools/game.py init emptyGame --out <project>`), then the blocks below
 - Palette: Meadow (Dusk for night battles) (ArtPalettes); sprites 16 × 16 units on 16 px tiles, portraits 32 × 32 (ArtSprites)
 - Game blocks: GameKit, TitleScreen, LevelSelect, SaveSlots, HudPieces, DialogueBox, Equipment, InventoryGrid, PauseMenu, GameSettings, ControlsRemap, TutorialPrompt, ResultsScores, GameOver, TouchControls

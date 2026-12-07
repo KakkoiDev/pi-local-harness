@@ -32,4 +32,4 @@ The workbench gives the basics; you keep them true.
   e2e tests (the service worker caches it).
 
 The recipes these files follow: test-core's scenario-e2e, scenario-steps, a11y-smoke, flaky-rules, offline-phone and
-fixtures (`kit/vendor/test-core-2444016/recipes/`, Python and JavaScript).
+fixtures (`kit/vendor/test-core-57aada0/recipes/`, Python and JavaScript).

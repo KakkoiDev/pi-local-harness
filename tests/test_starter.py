@@ -51,7 +51,7 @@ class StarterTest(unittest.TestCase):
         self.assertIn('test_add_a_note_and_see_it_in_the_list', [name for _, name in tests])
 
     def test_the_templates_pass_the_htmx_4_upgrade_check(self):
-        check = ROOT / 'kit/vendor/htmx-4.0.0/scripts/upgrade-check.py'
+        check = ROOT / 'kit/vendor/htmx-4.0.2/scripts/upgrade-check.py'
         said = subprocess.run([sys.executable, '-I', str(check), str(self.folder / 'app/templates')], capture_output=True, text=True); said = said.stdout + said.stderr
         self.assertIn('Found 0 issue(s)', said)
 

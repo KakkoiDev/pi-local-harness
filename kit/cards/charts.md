@@ -1,7 +1,7 @@
 # Charts for Pi (the card)
 
-Chart.js 4.5.1 (MIT, `kit/vendor/chartjs-4.5.1/`) drawn through **Basecoat's own chart wrapper**, `basecoat.chart()`
-(Basecoat 1.0.2, MIT, `kit/vendor/basecoat-1.0.2/js/chart.min.js`), as the designer's App Blocks do: tooltips and
+Chart.js 4.6.3 (MIT, `kit/vendor/chartjs-4.6.3/`) drawn through **Basecoat's own chart wrapper**, `basecoat.chart()`
+(Basecoat 1.3.0, MIT, `kit/vendor/basecoat-1.3.0/js/chart.min.js`), as the designer's App Blocks do: tooltips and
 legends then use Basecoat's `chart-tooltip` and `chart-legend` styles, and the chart redraws itself on dark mode. Never
 a CDN: the app works offline. Paths here are in the harness folder.
 
@@ -11,7 +11,7 @@ a CDN: the app works offline. Paths here are in the harness folder.
 Sparkline, GaugeRing, FunnelChart, KpiTile, Dashboard) copies Chart.js, Basecoat's script and the wrapper into the
 project with their licences (`static/vendor/…` in the web app, `vendor/…` with no server), adds the chart's texts to
 `messages/en.json` and `messages/ja.json`, and prints the three script lines to load, in this order, without defer:
-`chart.js-4.5.1/chart.umd.min.js`, `basecoat/all.min.js`, `basecoat/chart.min.js`.
+`chart.js-4.6.3/chart.umd.min.js`, `basecoat/all.min.js`, `basecoat/chart.min.js`.
 
 ## The page
 

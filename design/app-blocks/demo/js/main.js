@@ -85,7 +85,7 @@ function render({ scrollTop = false, keepFocus = true } = {}) {
   stage.innerHTML = String(app.render(ctx));
   if (!scrollTop) for (const [k, top] of scrollers) { const el = stage.querySelector(`[data-scroll="${k}"]`); if (el) el.scrollTop = top; }
   if (keep) { const el = document.getElementById(keep.id); if (el) { el.focus(); try { el.setSelectionRange(keep.s, keep.e); } catch { /* not a text field */ } } }
-  // charts through Basecoat's wrapper (Chart.js 4.5.1)
+  // charts through Basecoat's wrapper (Chart.js 4.6.3)
   stage.querySelectorAll('canvas[data-chart-type]:not([data-chart-initialized])').forEach((c) => {
     let options = {};
     try { options = c.dataset.chartOptions ? JSON.parse(c.dataset.chartOptions) : {}; } catch { /* bad JSON */ }

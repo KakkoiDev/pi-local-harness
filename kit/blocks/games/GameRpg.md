@@ -2,7 +2,7 @@
 
 App Block card (Games). A top-down role-playing game: explore a map, talk to people, fight, collect items and finish quests.
 
-- Engine: gaming-core: LittleJS 1.27.0, plain JavaScript, classic script order; menus, HUD and words are the HTML game kit over the canvas (GameKit)
+- Engine: gaming-core: LittleJS 1.31.4, plain JavaScript, classic script order; menus, HUD and words are the HTML game kit over the canvas (GameKit)
 - Start from: `emptyGame` (`python3 -B tools/game.py init emptyGame --out <project>`), then the blocks below
 - Palette: Meadow (Dusk for caves and night) (ArtPalettes); sprites 16 × 16, portraits 32 × 32 (ArtSprites)
 - Game blocks: GameKit, TitleScreen, SaveSlots, PauseMenu, GameSettings, ControlsRemap, HudPieces, DialogueBox, InventoryGrid, Equipment, ShopScreen, QuestLog, MapScreen, TutorialPrompt, GameOver, TouchControls

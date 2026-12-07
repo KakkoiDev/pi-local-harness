@@ -5,7 +5,7 @@ A vertical shoot ’em up: fly through waves of enemies, pick up power-ups, beat
 | | |
 | --- | --- |
 | Group | Games |
-| Engine | gaming-core: LittleJS 1.27.0, plain JavaScript, classic script order; menus, HUD and words are the HTML game kit over the canvas (GameKit) |
+| Engine | gaming-core: LittleJS 1.31.4, plain JavaScript, classic script order; menus, HUD and words are the HTML game kit over the canvas (GameKit) |
 | Start from | `emptyGame` (`python3 -B tools/game.py init emptyGame --out <project>`), then the blocks below |
 | Palette | Arcade (ArtPalettes); sprites 16 × 16 ships and enemies, bosses 64 × 64 (ArtSprites) |
 | Game blocks | GameKit, TitleScreen, LevelSelect, HudPieces, PauseMenu, GameSettings, ControlsRemap, TutorialPrompt, ResultsScores, GameOver, TouchControls |

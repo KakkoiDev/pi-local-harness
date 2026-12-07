@@ -34,19 +34,19 @@ KINDS = {'Foundations': 'foundation', 'Apps': 'archetype', 'Games': 'genre', 'Ar
 EXTENSIONS = {'html': 'html', 'css': 'css', 'js': 'js'}
 # Sections whose code is copied into files (the rest, Data and Recipe fields, stays in the card: it is short JSON).
 CODE_SECTIONS = {'Markup', 'The page', 'The stylesheet', 'App foundations CSS'}
-# Basecoat components that need its script (kit/vendor/basecoat-1.0.2/js/all.min.js) to open, switch or close.
+# Basecoat components that need its script (kit/vendor/basecoat-1.3.0/js/all.min.js) to open, switch or close.
 INTERACTIVE = {'dropdown-menu', 'popover', 'tabs', 'toaster', 'toast', 'sidebar', 'command', 'combobox'}
 PREVIEW_CHROME = re.compile(r' \((?:see the preview|as in the preview)\)')
 LIBRARIES = {
-    'basecoat': {'version': '1.0.2', 'license': 'MIT', 'files': ['kit/vendor/basecoat-1.0.2/css', 'kit/vendor/basecoat-1.0.2/LICENSE.md'],
+    'basecoat': {'version': '1.0.2', 'license': 'MIT', 'files': ['kit/vendor/basecoat-1.3.0/css', 'kit/vendor/basecoat-1.3.0/LICENSE.md'],
                  'what': 'the styles every app block uses (vega style)'},
-    'basecoat-js': {'version': '1.0.2', 'license': 'MIT', 'files': ['kit/vendor/basecoat-1.0.2/js/all.min.js', 'kit/vendor/basecoat-1.0.2/LICENSE.md'],
+    'basecoat-js': {'version': '1.0.2', 'license': 'MIT', 'files': ['kit/vendor/basecoat-1.3.0/js/all.min.js', 'kit/vendor/basecoat-1.3.0/LICENSE.md'],
                     'what': 'Basecoat’s script for its interactive parts (menus, popovers, tabs, selects, toasts, the sidebar)'},
-    'chart.js': {'version': '4.5.1', 'license': 'MIT', 'files': ['kit/vendor/chartjs-4.5.1/chart.umd.min.js', 'kit/vendor/chartjs-4.5.1/LICENSE.md'],
+    'chart.js': {'version': '4.5.1', 'license': 'MIT', 'files': ['kit/vendor/chartjs-4.6.3/chart.umd.min.js', 'kit/vendor/chartjs-4.6.3/LICENSE.md'],
                  'what': 'the chart library'},
-    'basecoat-chart': {'version': '1.0.2', 'license': 'MIT', 'files': ['kit/vendor/basecoat-1.0.2/js/chart.min.js', 'kit/vendor/basecoat-1.0.2/LICENSE.md'],
+    'basecoat-chart': {'version': '1.0.2', 'license': 'MIT', 'files': ['kit/vendor/basecoat-1.3.0/js/chart.min.js', 'kit/vendor/basecoat-1.3.0/LICENSE.md'],
                        'what': 'Basecoat’s chart wrapper, basecoat.chart(); load after Chart.js and Basecoat’s script'},
-    'littlejs': {'version': '1.27.0', 'license': 'MIT', 'files': ['kit/vendor/littlejs-1.27.0'],
+    'littlejs': {'version': '1.27.0', 'license': 'MIT', 'files': ['kit/vendor/littlejs-1.31.4'],
                  'what': 'the game engine, as gaming-core scaffolds it (tools/game.py init)'},
 }
 
@@ -145,7 +145,7 @@ def build_one(name, text, known, keywords):
     if kind != 'art':
         card.append(f'- Set up: `python3 {{harness}}/kit/blocks/add.py <project> {name}` copies the libraries it needs (with licences) and adds its texts to messages/en.json and messages/ja.json.')
     if code['html']:
-        card.append('- Check a page: `python3 {harness}/kit/blocks/check.py <file>` (classes Basecoat 1.0.2 does not have, missing labels, charts without a table, hard-coded colours, CDN links).')
+        card.append('- Check a page: `python3 {harness}/kit/blocks/check.py <file>` (classes Basecoat 1.3.0 does not have, missing labels, charts without a table, hard-coded colours, CDN links).')
     card_path = f'{folder}/{name}.md'
     files[card_path] = '\n'.join(card).rstrip() + '\n'
     words = keywords.get(name, {})

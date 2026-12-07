@@ -2,7 +2,7 @@
 
 App Block card (Games). Puzzle games on a grid — match-3, sliding tiles and Sokoban — sharing one shell: levels, moves or time, stars and undo.
 
-- Engine: gaming-core: LittleJS 1.27.0, plain JavaScript, classic script order; menus, HUD and words are the HTML game kit over the canvas (GameKit)
+- Engine: gaming-core: LittleJS 1.31.4, plain JavaScript, classic script order; menus, HUD and words are the HTML game kit over the canvas (GameKit)
 - Start from: `emptyGame` (`python3 -B tools/game.py init emptyGame --out <project>`), then the blocks below
 - Palette: Arcade (Meadow for calm puzzles) (ArtPalettes); sprites 16 × 16 pieces (gems, tiles, crates) (ArtSprites)
 - Game blocks: GameKit, TitleScreen, LevelSelect, HudPieces, PauseMenu, GameSettings, TutorialPrompt, ResultsScores, GameOver

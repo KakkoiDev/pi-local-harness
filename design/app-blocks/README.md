@@ -2,7 +2,7 @@
 
 Ready-made parts for the apps and games people build with Pi Workbench: copy a block, fill its texts, wire its data, and nothing has to be invented.
 
-App Blocks is for the **apps Pi builds**, not for the workbench (the workbench keeps its own 1-bit design, Pi Workbench System 1). Apps use **Basecoat 1.0.2** (vega style, the kit's vendored copy in `kit/vendor/basecoat-1.0.2/`) on Tailwind v4.3.3, htmx 4 for the web starter, plain ES modules for the no-server starter, and **gaming-core** (LittleJS 1.27.0) for games. Everything is local: no CDN, no remote fonts.
+App Blocks is for the **apps Pi builds**, not for the workbench (the workbench keeps its own 1-bit design, Pi Workbench System 1). Apps use **Basecoat 1.3.0** (vega style, the kit's vendored copy in `kit/vendor/basecoat-1.3.0/`) on Tailwind v4.3.3, htmx 4 for the web starter, plain ES modules for the no-server starter, and **gaming-core** (LittleJS 1.31.4) for games. Everything is local: no CDN, no remote fonts.
 
 ## How a model uses it
 
@@ -52,7 +52,7 @@ Apps and games name their blocks by these exact names, so a new archetype (a rec
 ## Decisions in this catalogue
 
 - **One breakpoint, on a container.** `.app` is a container; blocks use `@3xl:` (48 rem) for the desktop layout and `@max-3xl:` for phone-only, never viewport breakpoints. A block then looks right wherever it is placed, and the previews can show the phone layout beside the desktop one. Dialogs (top layer) and Basecoat's own sidebar are the two exceptions; AppFoundations says how.
-- **Charts: Chart.js 4.5.1, vendored** (your decision this round), drawn through Basecoat's own chart wrapper (`basecoat.chart()`), so tooltips and legends use Basecoat's `chart-tooltip` and `chart-legend` styles. Gauge, funnel and sparkline are Chart.js doughnut, horizontal bar and bare line; the heatmap is a CSS grid. Every chart has a table alternative.
+- **Charts: Chart.js 4.6.3, vendored** (your decision this round), drawn through Basecoat's own chart wrapper (`basecoat.chart()`), so tooltips and legends use Basecoat's `chart-tooltip` and `chart-legend` styles. Gauge, funnel and sparkline are Chart.js doughnut, horizontal bar and bare line; the heatmap is a CSS grid. Every chart has a table alternative.
 - **State colours**: `success`, `warning` and `highlight` (each with `-foreground`, light and dark) join Basecoat's tokens for done and online, pending and low stock, and search matches, so no block writes a colour.
 - **Chart colours** are colour-blind-safe (Okabe–Ito: blue, orange, bluish green, reddish purple, vermilion), different in lightness too, replacing Basecoat's default blue ramp. They are for marks, not backgrounds behind text.
 - **Texts**: `data-t` for an element's text; `data-t-label`, `data-t-placeholder`, `data-t-title`, `data-t-empty` for attributes; `data-t-line` for a sentence with elements inside. The web starter writes `{{ t("key") }}` in the same places.
@@ -61,8 +61,8 @@ Apps and games name their blocks by these exact names, so a new archetype (a rec
 
 ## Files
 
-- `components/bundle.css`: Basecoat 1.0.2 (vega) compiled with Tailwind v4, the App foundations rules and the game kit, for the previews. An app compiles its own from `styles/input.css`.
-- `components/lib/`: `chart.umd.min.js` (Chart.js 4.5.1, MIT), `basecoat.all.min.js` and `basecoat.chart.min.js` (Basecoat 1.0.2, MIT), with their licences. These are the files a project vendors.
+- `components/bundle.css`: Basecoat 1.3.0 (vega) compiled with Tailwind v4, the App foundations rules and the game kit, for the previews. An app compiles its own from `styles/input.css`.
+- `components/lib/`: `chart.umd.min.js` (Chart.js 4.6.3, MIT), `basecoat.all.min.js` and `basecoat.chart.min.js` (Basecoat 1.3.0, MIT), with their licences. These are the files a project vendors.
 - The game previews load the Silkscreen and DotGothic16 fonts from Google Fonts for the catalogue only; a game vendors them (both OFL) or falls back to the system faces named in GameKit.
 
 ## Known limits
